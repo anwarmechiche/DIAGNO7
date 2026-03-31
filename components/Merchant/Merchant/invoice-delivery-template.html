@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Facture &amp; Bon de Livraison - A4</title>
+  <style>
+    :root {
+      --border: #bfbfbf;
+      --accent: #0b4a70;
+      --font-stack: 'Arial', 'Helvetica Neue', Helvetica, sans-serif;
+      --background: #fff;
+    }
+
+    @page {
+      size: A4;
+      margin: 20mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-stack);
+      background: #f0f2f5;
+      color: #1f1f1f;
+      line-height: 1.4;
+    }
+
+    .document {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 10mm auto 30mm;
+      padding: 18mm;
+      background: var(--background);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-inside: avoid;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .document + .document {
+      page-break-before: always;
+    }
+
+    .section {
+      width: 100%;
+    }
+
+    .top {
+      flex: 0 0 25%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .section-headline {
+      flex: 1 1 240px;
+      min-width: 200px;
+    }
+
+    .middle {
+      flex: 0 0 50%;
+      padding: 16px 0;
+    }
+
+    .bottom {
+      flex: 0 0 25%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .company-info,
+    .fiscal-info,
+    .client-info {
+      font-size: 0.82rem;
+      color: #333;
+    }
+
+    .meta {
+      font-size: 0.9rem;
+    }
+
+    .meta strong {
+      display: inline-block;
+      width: 80px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    table th,
+    table td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+    }
+
+    table th {
+      background: #f7f9fb;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    table tbody tr:nth-child(even) {
+      background: #fff;
+    }
+
+    .totals {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .totals table {
+      width: 320px;
+    }
+
+    .amount-in-words {
+      font-size: 0.85rem;
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    .note {
+      font-size: 0.85rem;
+      margin-top: 5px;
+    }
+
+    .signature {
+      margin-top: 18px;
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .stamp {
+      width: 40%;
+      text-align: center;
+    }
+
+    .stamp span {
+      display: inline-block;
+      margin-top: 35px;
+      border-top: 1px solid #666;
+      padding-top: 6px;
+      width: 100%;
+      font-size: 0.78rem;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .document {
+        box-shadow: none;
+        margin: 0 auto;
+        border: none;
+      }
+
+      .document + .document {
+        page-break-before: always;
+      }
+
+      .signature {
+        page-break-inside: avoid;
+      }
+
+      .middle table {
+        page-break-inside: auto;
+      }
+
+      table tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="document" aria-label="Facture">
+    <div class="section top">
+      <div class="section-headline">
+        <h1>Facture</h1>
+        <p class="company-info">
+          Groupe Atlas SARL<br />
+          12 rue des Entrepreneurs, Alger<br />
+          Tél. +213 21 123 456 · contact@atlas.dz
+        </p>
+      </div>
+      <div class="section-headline fiscal-info">
+        <p><strong>NIF :</strong> 123456789</p>
+        <p><strong>NIS :</strong> 987654321</p>
+        <p><strong>RC :</strong> 2023 B 0001</p>
+        <p><strong>AI :</strong> 4512 43 21</p>
+      </div>
+      <div class="section-headline client-info">
+        <p><strong>Client :</strong> Société Saharienne</p>
+        <p><strong>Adresse :</strong> Zone Industrielle Oued Smar, Alger</p>
+        <p><strong>Contacts :</strong> +213 24 852 963 · achats@saharienne.dz</p>
+      </div>
+      <div class="section-headline meta" style="min-width: 200px;">
+        <p><strong>N° Facture :</strong> F-2026-045</p>
+        <p><strong>Date :</strong> 29/03/2026</p>
+        <p><strong>Devise :</strong> Dinar Algérien (DA)</p>
+      </div>
+    </div>
+
+    <div class="section middle">
+      <table>
+        <thead>
+          <tr>
+            <th>Désignation</th>
+            <th>Quantité</th>
+            <th>Prix unitaire</th>
+            <th>Total ligne</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Inspection et maintenance pompe centrifuge</td>
+            <td>2</td>
+            <td>120 000 DA</td>
+            <td>240 000 DA</td>
+          </tr>
+          <tr>
+            <td>Fourniture filtres industriels classe M5</td>
+            <td>10</td>
+            <td>18 000 DA</td>
+            <td>180 000 DA</td>
+          </tr>
+          <tr>
+            <td>Intervention de dépanneurs spécialisés</td>
+            <td>3</td>
+            <td>38 000 DA</td>
+            <td>114 000 DA</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section bottom">
+      <div class="totals">
+        <table>
+          <tbody>
+            <tr>
+              <td>Total HT</td>
+              <td>534 000 DA</td>
+            </tr>
+            <tr>
+              <td>TVA</td>
+              <td>Non assujetti à la TVA</td>
+            </tr>
+            <tr>
+              <td><strong>Total global</strong></td>
+              <td><strong>534 000 DA</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="amount-in-words">
+        Montant en lettres : Cinq cent trente-quatre mille Dinars Algériens
+      </p>
+      <div class="note">
+        Mention obligatoire : Non assujetti à la TVA.
+      </div>
+      <div class="signature">
+        <div>
+          <p>Signature et cachet du client</p>
+          <span></span>
+        </div>
+        <div class="stamp">
+          <span>Signature &amp; cachet fournisseur</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="document" aria-label="Bon de livraison">
+    <div class="section top">
+      <div class="section-headline">
+        <h1>Bon de livraison</h1>
+        <p class="company-info">
+          Groupe Atlas SARL<br />
+          12 rue des Entrepreneurs, Alger<br />
+          Tél. +213 21 123 456 · contact@atlas.dz
+        </p>
+      </div>
+      <div class="section-headline fiscal-info">
+        <p><strong>NIF :</strong> 123456789</p>
+        <p><strong>NIS :</strong> 987654321</p>
+        <p><strong>RC :</strong> 2023 B 0001</p>
+        <p><strong>AI :</strong> 4512 43 21</p>
+      </div>
+      <div class="section-headline client-info">
+        <p><strong>Client :</strong> Société Saharienne</p>
+        <p><strong>Adresse :</strong> Zone Industrielle Oued Smar, Alger</p>
+        <p><strong>Contacts :</strong> +213 24 852 963 · achats@saharienne.dz</p>
+      </div>
+      <div class="section-headline meta" style="min-width: 200px;">
+        <p><strong>BL :</strong> BL-2026-015</p>
+        <p><strong>Date :</strong> 29/03/2026</p>
+        <p><strong>Devise :</strong> Dinar Algérien (DA)</p>
+      </div>
+    </div>
+
+    <div class="section middle">
+      <table>
+        <thead>
+          <tr>
+            <th>Désignation</th>
+            <th>Quantité</th>
+            <th>Prix unitaire</th>
+            <th>Total ligne</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Filtre industriel classe M5</td>
+            <td>10</td>
+            <td>18 000 DA</td>
+            <td>180 000 DA</td>
+          </tr>
+          <tr>
+            <td>Lot de joints toriques spéciaux</td>
+            <td>40</td>
+            <td>2 500 DA</td>
+            <td>100 000 DA</td>
+          </tr>
+          <tr>
+            <td>Kit de réglage et support technique</td>
+            <td>1</td>
+            <td>36 000 DA</td>
+            <td>36 000 DA</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section bottom">
+      <div class="totals">
+        <table>
+          <tbody>
+            <tr>
+              <td>Total HT</td>
+              <td>316 000 DA</td>
+            </tr>
+            <tr>
+              <td>TVA</td>
+              <td>Non assujetti à la TVA</td>
+            </tr>
+            <tr>
+              <td><strong>Total livré</strong></td>
+              <td><strong>316 000 DA</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        Mention obligatoire : Non assujetti à la TVA.
+      </div>
+      <div class="signature">
+        <div>
+          <p>Signature &amp; cachet client</p>
+          <span></span>
+        </div>
+        <div class="stamp">
+          <span>Réceptionniste / Chauffeur</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
